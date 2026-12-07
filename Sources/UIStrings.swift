@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 Your Name. Part of this project; see the LICENSE file.
+// Copyright (C) 2026 Edwin Pijper. Part of this project; see the LICENSE file.
 
 import Foundation
 
@@ -46,6 +46,7 @@ Shows the battery level in the menu bar. The icon is green when the battery is f
 When the battery reaches the warning level, a popup appears with the same picture, the percentage and the estimated time remaining. The popup stays on screen until you press Close. After that, no new popup appears until the battery has been above the warning level again.
 If the percentage is higher than at the previous check (for example while charging), no popup is shown. Being plugged in does not stop the popup: if the battery still drops to the warning level, you are warned.
 You can replace the title of the popup with your own warning text in Preferences.
+The popup also closes by itself as soon as the battery is above the warning level again (for example after you plug in the charger).
 
 ## Sound alarm
 When ‘Sound alarm and read aloud’ is on, an alarm sound plays and the text of the popup is read aloud in the system language. It repeats while the popup is open and stops as soon as you press Close. You can switch it on or off at any time in the menu bar menu, in the popup and in Preferences.
@@ -122,6 +123,7 @@ Toont het batterijniveau in de menubalk. Het icoon is groen als de batterij ruim
 Als de batterij het waarschuwingsniveau bereikt, verschijnt een melding met dezelfde afbeelding, het percentage en de geschatte resterende tijd. De melding blijft op het scherm staan tot je op Sluit drukt. Daarna komt er pas weer een melding als de batterij eerst weer boven het waarschuwingsniveau is geweest.
 Als het percentage hoger is dan bij de vorige controle (bijvoorbeeld tijdens het opladen), verschijnt er geen melding. Aangesloten zijn op de lader voorkomt de melding niet: zakt de batterij toch tot het waarschuwingsniveau, dan word je gewaarschuwd.
 Je kunt de titel van de melding vervangen door je eigen waarschuwingstekst bij Voorkeuren.
+De melding sluit ook vanzelf zodra de batterij weer boven het waarschuwingsniveau komt (bijvoorbeeld nadat je de lader hebt aangesloten).
 
 ## Geluidsalarm
 Als ‘Geluidsalarm en voorlezen’ aan staat, klinkt een alarmgeluid en wordt de tekst van de melding voorgelezen in de systeemtaal. Dit herhaalt zich zolang de melding open staat en stopt zodra je op Sluit drukt. Je kunt het op elk moment aan of uit zetten in het menu van de menubalk, in de melding en bij Voorkeuren.
@@ -194,6 +196,7 @@ Zeigt den Batteriestand in der Menüleiste. Das Symbol ist grün, wenn die Batte
 Erreicht die Batterie den Warnwert, erscheint ein Hinweisfenster mit demselben Bild, dem Prozentwert und der geschätzten Restlaufzeit. Es bleibt auf dem Bildschirm, bis Sie auf „Schließen“ klicken. Danach erscheint erst wieder eine Warnung, wenn die Batterie zuvor wieder über dem Warnwert lag.
 Ist der Prozentwert höher als bei der vorherigen Prüfung (z. B. beim Laden), erscheint keine Warnung. Ein angeschlossenes Netzteil verhindert die Warnung nicht: Sinkt die Batterie trotzdem auf den Warnwert, werden Sie gewarnt.
 Sie können den Titel des Hinweisfensters in den Einstellungen durch einen eigenen Warntext ersetzen.
+Das Hinweisfenster schließt sich außerdem von selbst, sobald die Batterie wieder über dem Warnwert liegt (z. B. nach dem Anschließen des Netzteils).
 
 ## Alarmton
 Ist „Alarmton und Text vorlesen“ aktiviert, ertönt ein Alarm und der Text des Hinweisfensters wird in der Systemsprache vorgelesen. Das wiederholt sich, bis Sie auf „Schließen“ klicken. Sie können es jederzeit im Menü der Menüleiste, im Hinweisfenster und in den Einstellungen ein- oder ausschalten.
@@ -264,6 +267,7 @@ Affiche le niveau de la batterie. L’icône est verte quand la batterie est cor
 Au niveau d’alerte, une fenêtre affiche la même image, le pourcentage et l’autonomie estimée. Elle reste affichée jusqu’à ce que vous cliquiez sur « Fermer » ; ensuite, aucune nouvelle fenêtre n’apparaît tant que la batterie n’est pas repassée au-dessus du niveau d’alerte.
 Si le pourcentage est plus élevé qu’à la vérification précédente (par exemple en charge), rien n’est affiché. Être branché sur secteur n’empêche pas l’avertissement : si la batterie descend quand même au niveau d’alerte, vous êtes prévenu.
 Vous pouvez remplacer le titre de la fenêtre par votre propre texte dans les Préférences.
+La fenêtre se ferme aussi d’elle-même dès que la batterie repasse au-dessus du niveau d’alerte (par exemple après avoir branché le chargeur).
 
 ## Alarme sonore
 Si « Alarme sonore et lecture à voix haute » est activée, une alarme retentit et le texte de la fenêtre est lu à voix haute dans la langue du système, en boucle jusqu’à ce que vous cliquiez sur « Fermer ». Vous pouvez l’activer ou la désactiver à tout moment dans le menu, dans la fenêtre et dans les Préférences.
@@ -334,6 +338,7 @@ Muestra el nivel de la batería. El icono es verde cuando la batería está bien
 Al llegar al nivel de aviso aparece una ventana con la misma imagen, el porcentaje y el tiempo restante estimado. Permanece hasta que pulses «Cerrar»; después no aparece otra hasta que la batería haya vuelto a superar el nivel de aviso.
 Si el porcentaje es mayor que en la comprobación anterior (por ejemplo, al cargar), no se muestra nada. Estar conectado a la corriente no evita el aviso: si la batería baja igualmente hasta el nivel de aviso, se te avisa.
 En Preferencias puedes sustituir el título de la ventana por tu propio texto.
+La ventana también se cierra sola en cuanto la batería vuelve a superar el nivel de aviso (por ejemplo, tras conectar el cargador).
 
 ## Alarma sonora
 Con «Alarma sonora y lectura en voz alta» activada, suena una alarma y el texto de la ventana se lee en voz alta en el idioma del sistema, repitiéndose hasta que pulses «Cerrar». Puedes activarla o desactivarla en cualquier momento en el menú, en la ventana y en Preferencias.
@@ -404,6 +409,7 @@ Mostra il livello della batteria. L’icona è verde quando la batteria è a pos
 Al livello di avviso compare una finestra con la stessa immagine, la percentuale e il tempo rimanente stimato. Resta visibile finché non premi «Chiudi»; poi non ne compare un’altra finché la batteria non è tornata sopra il livello di avviso.
 Se la percentuale è più alta rispetto al controllo precedente (ad esempio in carica), non viene mostrato nulla. Essere collegati all’alimentazione non impedisce l’avviso: se la batteria scende comunque al livello di avviso, vieni avvisato.
 Nelle Preferenze puoi sostituire il titolo della finestra con un testo tuo.
+La finestra si chiude anche da sola non appena la batteria torna sopra il livello di avviso (ad esempio dopo aver collegato il caricabatterie).
 
 ## Allarme sonoro
 Con «Allarme sonoro e lettura a voce alta» attivo, suona un allarme e il testo della finestra viene letto ad alta voce nella lingua del sistema, ripetendosi finché non premi «Chiudi». Puoi attivarlo o disattivarlo in qualsiasi momento dal menu, dalla finestra e dalle Preferenze.
@@ -474,6 +480,7 @@ Mostra o nível da bateria. O ícone é verde quando a bateria está bem, amarel
 Ao atingir o nível de aviso, aparece uma janela com a mesma imagem, a percentagem e o tempo restante estimado. Fica visível até clicar em «Fechar»; depois não volta a aparecer até a bateria ter estado novamente acima do nível de aviso.
 Se a percentagem for superior à da verificação anterior (por exemplo, a carregar), não aparece nada. Estar ligado à corrente não impede o aviso: se a bateria descer mesmo assim até ao nível de aviso, é avisado.
 Nas Preferências pode substituir o título da janela por um texto seu.
+A janela também fecha sozinha assim que a bateria volta a ficar acima do nível de aviso (por exemplo, depois de ligar o carregador).
 
 ## Alarme sonoro
 Com «Alarme sonoro e leitura em voz alta» ativo, toca um alarme e o texto da janela é lido em voz alta no idioma do sistema, repetindo-se até clicar em «Fechar». Pode ativá-lo ou desativá-lo a qualquer momento no menu, na janela e nas Preferências.
@@ -544,6 +551,7 @@ private let uiRU: [String: String] = [
 При достижении уровня предупреждения появляется окно с тем же изображением, процентом и оценкой оставшегося времени. Оно остаётся на экране, пока вы не нажмёте «Закрыть»; затем новое окно не появится, пока заряд снова не поднимется выше уровня предупреждения.
 Если процент выше, чем при предыдущей проверке (например, при зарядке), окно не показывается. Подключение к сети не отменяет предупреждение: если заряд всё равно падает до уровня предупреждения, вы будете предупреждены.
 В настройках можно заменить заголовок окна собственным текстом.
+Окно также закрывается само, как только заряд снова поднимается выше уровня предупреждения (например, после подключения зарядки).
 
 ## Звуковой сигнал
 Если включён пункт «Звуковой сигнал и озвучивание текста», звучит сигнал, а текст окна читается вслух на языке системы; это повторяется, пока вы не нажмёте «Закрыть». Включить или выключить можно в любой момент в меню, в окне и в настройках.
@@ -614,6 +622,7 @@ private let uiJA: [String: String] = [
 警告レベルに達すると、同じ画像、残量のパーセント、残り時間の目安を表示するウインドウが現れます。「閉じる」を押すまで表示され続け、その後は残量が一度警告レベルを上回るまで再表示されません。
 前回の確認より残量が増えている場合（充電中など）は表示されません。電源に接続していても警告は止まりません。それでも警告レベルまで減った場合は通知されます。
 環境設定で、ウインドウのタイトルを独自のテキストに置き換えることもできます。
+バッテリーが再び警告レベルを上回る（たとえば充電器を接続した）と、ウインドウは自動的に閉じます。
 
 ## アラーム音
 「アラーム音と音声読み上げ」をオンにすると、アラーム音が鳴り、ウインドウのテキストがシステムの言語で読み上げられます。「閉じる」を押すまで繰り返されます。メニュー、ウインドウ、環境設定でいつでもオン／オフを切り替えられます。
@@ -684,6 +693,7 @@ private let uiZH: [String: String] = [
 电量达到警告值时，会弹出窗口，显示相同的图片、电量百分比和预计剩余时间。窗口会一直显示，直到您点击“关闭”；之后在电量重新高于警告值之前不会再次弹出。
 如果电量比上次检查时更高（例如正在充电），则不会弹出。接通电源并不会阻止警告：如果电量仍然降到警告值，您会收到提醒。
 您可以在偏好设置中用自己的文字替换窗口标题。
+当电量重新高于警告值时（例如接上充电器后），窗口也会自动关闭。
 
 ## 声音警报
 开启“声音警报并朗读文字”后，会播放警报声，并用系统语言朗读窗口中的文字，重复直到您点击“关闭”。您可以随时在菜单、窗口和偏好设置中开启或关闭。
@@ -754,6 +764,7 @@ private let uiKO: [String: String] = [
 경고 수준에 도달하면 같은 그림, 잔량 비율, 예상 남은 시간이 표시된 창이 나타납니다. “닫기”를 누를 때까지 화면에 남으며, 이후에는 배터리가 다시 경고 수준 위로 올라갔다가 내려가야 다시 나타납니다.
 이전 확인보다 잔량이 높아졌다면(예: 충전 중) 창이 나타나지 않습니다. 전원이 연결되어 있어도 경고는 멈추지 않습니다. 그래도 경고 수준까지 내려가면 알려 드립니다.
 환경설정에서 창의 제목을 직접 쓴 문구로 바꿀 수 있습니다.
+배터리가 다시 경고 수준 위로 올라가면(예: 충전기를 연결한 후) 창이 자동으로 닫힙니다.
 
 ## 경고음
 “경고음 및 음성 읽기”를 켜면 경고음이 울리고 창의 문구를 시스템 언어로 읽어 줍니다. “닫기”를 누를 때까지 반복됩니다. 메뉴, 창, 환경설정에서 언제든지 켜고 끌 수 있습니다.
@@ -824,6 +835,7 @@ Pokazuje poziom baterii. Ikona jest zielona, gdy bateria jest w porządku, żó�
 Po osiągnięciu poziomu ostrzeżenia pojawia się okno z tym samym obrazkiem, procentem i szacowanym pozostałym czasem. Pozostaje na ekranie, dopóki nie naciśniesz „Zamknij”; potem nowe okno nie pojawi się, dopóki bateria nie przekroczy ponownie poziomu ostrzeżenia.
 Jeśli procent jest wyższy niż przy poprzednim sprawdzeniu (np. podczas ładowania), okno się nie pojawia. Podłączenie do zasilania nie wyłącza ostrzeżenia: jeśli bateria mimo to spadnie do poziomu ostrzeżenia, zostaniesz ostrzeżony.
 W Preferencjach możesz zastąpić tytuł okna własnym tekstem.
+Okno zamyka się też samo, gdy tylko bateria znowu przekroczy poziom ostrzeżenia (np. po podłączeniu ładowarki).
 
 ## Alarm dźwiękowy
 Gdy włączona jest opcja „Alarm dźwiękowy i odczyt na głos”, rozlega się alarm, a tekst okna jest czytany na głos w języku systemu; powtarza się to, dopóki nie naciśniesz „Zamknij”. Możesz to włączyć lub wyłączyć w dowolnej chwili w menu, w oknie i w Preferencjach.
@@ -894,6 +906,7 @@ Pil seviyesini gösterir. Pil iyi durumdayken simge yeşil, azalmaya başlayınc
 Pil uyarı seviyesine ulaşınca aynı resmi, yüzdeyi ve tahmini kalan süreyi gösteren bir pencere açılır. “Kapat”a basana kadar ekranda kalır; ardından pil yeniden uyarı seviyesinin üzerine çıkmadıkça yeni pencere açılmaz.
 Yüzde bir önceki kontrolden yüksekse (örneğin şarj olurken) pencere gösterilmez. Güce bağlı olmak uyarıyı engellemez: pil yine de uyarı seviyesine düşerse uyarılırsınız.
 Tercihler’de pencerenin başlığını kendi metninizle değiştirebilirsiniz.
+Pil yeniden uyarı seviyesinin üzerine çıktığında (örneğin şarj aletini taktıktan sonra) pencere kendiliğinden de kapanır.
 
 ## Sesli alarm
 “Sesli alarm ve sesli okuma” açıkken bir alarm sesi çalar ve pencerenin metni sistem dilinde sesli okunur; siz “Kapat”a basana kadar tekrarlanır. Menüden, pencereden ve Tercihler’den istediğiniz zaman açıp kapatabilirsiniz.
@@ -948,7 +961,7 @@ Bu uygulama özgür yazılımdır: GNU Genel Kamu Lisansı’nın 3. sürümü v
 
 // MARK: - All languages
 
-private let uiStrings: [String: [String: String]] = [
+let uiStrings: [String: [String: String]] = [
     "en": uiEN, "nl": uiNL, "de": uiDE, "fr": uiFR, "es": uiES, "it": uiIT, "pt": uiPT,
     "ru": uiRU, "ja": uiJA, "zh": uiZH, "ko": uiKO, "pl": uiPL, "tr": uiTR,
 ]

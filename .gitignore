@@ -1,0 +1,6 @@
+plugins/filter/__pycache__/
+plugins/action/__pycache__/
+.venv/*
+.idea/*
+.DS_Store
+dist/*

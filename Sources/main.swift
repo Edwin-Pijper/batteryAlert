@@ -13,15 +13,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private var lastPercent: Int?          // percentage at the previous check
     private var acknowledged = false       // true after Close was pressed, until the battery is above the threshold again
-    private var isShowingAlert = false
-    private var currentAlert: NSAlert?    // the popup while it is on screen
+    private var currentPopup: WarningPanel?    // the low-battery popup while it is on screen
 
     // Sound alarm + read aloud
     private let synthesizer = AVSpeechSynthesizer()
     private var alarmSound: NSSound?
     private var alarmTimer: Timer?
     private var soundMenuItem: NSMenuItem?     // "Sound alarm" item in the menu bar menu
-    private var currentCheckbox: NSButton?     // "Sound alarm" checkbox in the popup (while it is open)
     private var lockFD: Int32 = -1             // single-instance lock
     private var activeInterval: TimeInterval = 0   // check interval the timer currently uses
     private var settingsObserver: NSObjectProtocol?
@@ -124,8 +122,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Applies a changed preference right away.
     private func settingsChanged() {
         rebuildMenu()                                               // menu items + check mark of the sound alarm
-        currentCheckbox?.state = Settings.soundAlarm ? .on : .off   // checkbox in an open popup
-        if currentAlert != nil {                                    // popup is open: start or stop the alarm
+        currentPopup?.checkbox.state = Settings.soundAlarm ? .on : .off   // checkbox in an open popup
+        if currentPopup != nil {                                    // popup is open: start or stop the alarm
             if Settings.soundAlarm && alarmTimer == nil { startAlarm() }
             if !Settings.soundAlarm && alarmTimer != nil { stopAlarm() }
         }
@@ -254,35 +252,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Above the threshold: warnings are armed again.
         if percent > Settings.warningThreshold {
             acknowledged = false
+            closePopupAutomatically()      // an open popup is no longer needed
             return
         }
 
         // At or below the threshold: no popup if
         //  - Close was already pressed (stays quiet until the battery is above 20% again),
-        //  - a popup is already open (it stays until Close is pressed),
+        //  - a popup is already open (it stays until Close is pressed or the battery is above the level again),
         //  - the percentage went up since the previous check.
         // (Being plugged in does not matter: a drop to 20% or lower always warns.)
-        if acknowledged || isShowingAlert { return }
+        if acknowledged || currentPopup != nil { return }
         if let previous = previous, percent > previous { return }
 
-        showWarning(battery: battery)   // blocks until Close is pressed
-        acknowledged = true
+        showWarning(battery: battery)   // the popup is not modal: this returns at once
+    }
+
+    /// Closes an open low-battery popup (and stops the alarm) when the battery is above the warning level again,
+    /// for example after plugging in the charger. The popup of "Test warning" stays open.
+    private func closePopupAutomatically() {
+        guard let popup = currentPopup, !popup.isTest else { return }
+        appLog("Battery is above the warning level again - popup closed automatically")
+        popup.closeProgrammatically()      // warnings stay armed: the battery is above the level
     }
 
     @objc private func testWarning() {
         // test only: shows the real battery state and doesn't change the warning state
         let battery = readBattery() ?? BatteryStatus(percent: Settings.warningThreshold, isOnACPower: false)
-        showWarning(battery: battery)
+        showWarning(battery: battery, isTest: true)
     }
 
     // Keeps an open popup in sync with the menu bar icon (colour, fill level, charging sign, text, time estimate).
     private func refreshAlert(battery: BatteryStatus) {
-        guard let alert = currentAlert else { return }
-        if let picture = makeBatteryImage(percent: battery.percent, onAC: battery.isOnACPower,
-                                          pointSize: Settings.alertIconSize) {
-            alert.icon = picture
-        }
-        alert.informativeText = warningBody(for: battery)
+        guard let popup = currentPopup else { return }
+        popup.update(title: Settings.warningTitle,
+                     body: warningBody(for: battery),
+                     icon: makeBatteryImage(percent: battery.percent, onAC: battery.isOnACPower,
+                                            pointSize: Settings.alertIconSize))
     }
 
     // MARK: Sound alarm
@@ -338,7 +343,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func playAlarmOnce() {
-        guard let alert = currentAlert else { return }
+        guard let popup = currentPopup else { return }
 
         alarmSound?.stop()
         alarmSound = NSSound(named: Settings.alarmSoundName)
@@ -346,44 +351,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         // Read the text of the popup aloud, in the system language, after the alarm sound.
         synthesizer.stopSpeaking(at: .immediate)
-        let utterance = AVSpeechUtterance(string: "\(alert.messageText). \(alert.informativeText)")
+        let utterance = AVSpeechUtterance(string: popup.spokenText)
         utterance.voice = AVSpeechSynthesisVoice(language: Locale.preferredLanguages.first ?? "en-US")
         utterance.preUtteranceDelay = Settings.speechDelay
         synthesizer.speak(utterance)
     }
 
-    private func showWarning(battery: BatteryStatus) {
-        guard !isShowingAlert else { return }
-        isShowingAlert = true
+    /// Shows the low-battery popup. It is not modal: the menu bar menu and Preferences stay usable.
+    private func showWarning(battery: BatteryStatus, isTest: Bool = false) {
+        guard currentPopup == nil else { return }
 
         let text = currentText()
-        let alert = NSAlert()
-        alert.alertStyle = .warning
-        alert.messageText = Settings.warningTitle   // own text or the standard title
-        alert.informativeText = warningBody(for: battery)   // percentage + estimated time
-        if let picture = makeBatteryImage(percent: battery.percent, onAC: battery.isOnACPower,
-                                          pointSize: Settings.alertIconSize) {
-            alert.icon = picture          // same colour and charging sign as the menu bar icon
+        let popup = WarningPanel(
+            title: Settings.warningTitle,                       // own text or the standard title
+            body: warningBody(for: battery),                    // percentage + estimated time
+            icon: makeBatteryImage(percent: battery.percent, onAC: battery.isOnACPower,
+                                   pointSize: Settings.alertIconSize),   // same colour/charging sign as the menu bar icon
+            closeTitle: text.close,
+            soundTitle: text.soundAlarm,                        // same setting as the "Sound alarm" menu item
+            soundOn: Settings.soundAlarm)
+        popup.isTest = isTest
+        popup.onSoundToggle = { [weak self] on in self?.setSoundAlarm(on) }
+        popup.onClose = { [weak self] byUser in
+            guard let self = self else { return }
+            self.currentPopup = nil          // set first: a late timer tick can no longer start new speech
+            self.stopAlarm()                 // popup closed -> alarm sound and speech stop immediately
+            // Closed by the user: stay quiet until the battery is above the warning level again.
+            // (Closed automatically: the battery is already above it. "Test warning" changes nothing.)
+            if byUser && !isTest { self.acknowledged = true }
         }
-        alert.addButton(withTitle: text.close)
 
-        // Checkbox: same setting as the "Sound alarm" menu item (alarm sound + read the popup text aloud)
-        let checkbox = NSButton(checkboxWithTitle: text.soundAlarm,
-                                target: self, action: #selector(soundCheckboxChanged(_:)))
-        checkbox.state = Settings.soundAlarm ? .on : .off
-        checkbox.sizeToFit()
-        alert.accessoryView = checkbox
-        alert.window.level = .floating
-
-        NSApp.activate(ignoringOtherApps: true)
-        currentAlert = alert
-        currentCheckbox = checkbox
+        currentPopup = popup
+        popup.show()
         if Settings.soundAlarm { startAlarm() }
-        alert.runModal()          // stays on screen until the button is pressed
-        currentAlert = nil        // set first: a late timer tick can no longer start new speech
-        currentCheckbox = nil
-        stopAlarm()               // popup closed -> alarm sound and speech stop immediately
-        isShowingAlert = false
     }
 }
 

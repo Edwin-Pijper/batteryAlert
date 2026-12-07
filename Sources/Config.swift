@@ -35,7 +35,7 @@ enum Config {
     static let checkInterval: TimeInterval = 30
 
     /// While the popup is open and the sound alarm is on: pause between two alarms.
-    static let alarmRepeatInterval: TimeInterval = 15
+    static let alarmRepeatInterval: TimeInterval = 30
 
     /// Pause between the alarm sound and the spoken text.
     static let speechDelay: TimeInterval = 1.0
